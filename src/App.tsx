@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { ArrowRight, CheckCircle2, Mail, MapPin, AlertCircle, ExternalLink, Send, RotateCcw, Loader2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Mail, MapPin, Phone, AlertCircle, ExternalLink, Send, RotateCcw, Loader2 } from 'lucide-react';
 import React, { useState } from 'react';
 import ScrollStack from './components/ScrollStack';
 import PillNav from './components/PillNav';
@@ -13,6 +13,7 @@ import { Dock, DockItem } from './components/Dock';
 import Stepper, { Step } from './components/Stepper';
 import { AnimatedList } from './components/AnimatedList';
 import AccordionGallery from './components/AccordionGallery';
+import Certifications from './components/Certifications';
 
 export default function App() {
   const [formData, setFormData] = useState({
@@ -141,12 +142,14 @@ export default function App() {
               </a>
             </div>
 
-            <div className="flex flex-wrap justify-center items-center gap-6 mt-6 pt-6 border-t border-white/10 text-white/70 font-mono text-xs uppercase tracking-widest">
-              <span className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-accent inline-block animate-pulse"></span> 125% Avg. ROI Boost</span>
+            <div className="flex flex-wrap justify-center items-center gap-6 mt-6 pt-6 border-t border-white/10 text-white/70 font-mono text-xs uppercase tracking-widest tabular-nums">
+              <span>8 Clients Served</span>
               <span className="text-white/20">•</span>
-              <span>₹15L+ Ad Spend Managed</span>
+              <span>₹10L+ Ad Spend Managed</span>
               <span className="text-white/20">•</span>
-              <span>850K+ Organic Reach</span>
+              <span>500K+ Organic Reach</span>
+              <span className="text-white/20">•</span>
+              <span>370+ Qualified Leads</span>
             </div>
           </div>
         </section>
@@ -218,7 +221,7 @@ export default function App() {
                     Content planning, posting, and community management that builds trust with your buyers.
                   </p>
                   <div className="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                    {['Strategy', 'Community', 'Profile Optimization'].map(item => (
+                    {['Content Strategy', 'Content Planning', 'Social Media Management'].map(item => (
                       <span key={item} className="flex items-center gap-1.5 font-bold text-xs bg-[#111] px-2.5 py-1.5 brutalist-border border-white/10 text-white/80">
                         <CheckCircle2 className="w-3.5 h-3.5 text-accent" /> {item}
                       </span>
@@ -236,10 +239,10 @@ export default function App() {
                     CREATIVE PRODUCTION
                   </h3>
                   <p className="font-medium text-white/90 mb-6 text-sm">
-                    Reels, videos, and graphics designed to stop the scroll and keep people watching.
+                    Reels, video tours, neighborhood spotlights, and graphics designed to stop the scroll and keep buyers watching.
                   </p>
                   <div className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
-                    {['Video Editing', 'Graphic Design', 'Brand Identity'].map(item => (
+                    {['Adobe Premiere Pro', 'Canva', 'Reels & Video Tours'].map(item => (
                       <span key={item} className="flex items-center gap-1.5 font-bold text-xs bg-bg/20 px-2.5 py-1.5 brutalist-border border-white/10 text-white">
                         <CheckCircle2 className="w-3.5 h-3.5 text-white" /> {item}
                       </span>
@@ -260,7 +263,7 @@ export default function App() {
                     Meta campaigns built around leads, not vanity metrics, with clear reporting on every rupee.
                   </p>
                   <div className="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                    {['Paid Campaigns', 'Consulting', 'ROI Tracking'].map(item => (
+                    {['Meta Ads Manager', 'Meta Business Suite', 'Performance Reporting'].map(item => (
                       <span key={item} className="flex items-center gap-1.5 font-bold text-xs bg-[#111] px-2.5 py-1.5 brutalist-border border-white/10 text-white/80">
                         <CheckCircle2 className="w-3.5 h-3.5 text-accent" /> {item}
                       </span>
@@ -288,23 +291,24 @@ export default function App() {
           
           <ScrollStack>
             <div className="brutalist-border p-8 md:p-16 group text-white bg-bg w-full h-[50vh] flex flex-col justify-center items-center text-center">
-              <p className="font-bold uppercase tracking-widest text-sm opacity-60 mb-4 group-hover:text-accent transition-colors">Organic reach generated</p>
-              <p className="text-7xl lg:text-9xl font-heading font-black tracking-tighter leading-none">850K+</p>
+              <p className="font-bold uppercase tracking-widest text-sm opacity-60 mb-4 group-hover:text-accent transition-colors">Organic Reach Generated</p>
+              <p className="text-7xl lg:text-9xl font-heading font-black tracking-tighter leading-none tabular-nums">500K+</p>
+              <p className="mt-4 font-bold text-white/80">Total organic reach grown across 8 client accounts</p>
             </div>
             <div className="brutalist-border p-8 md:p-16 bg-accent text-white border-accent w-full h-[50vh] flex flex-col justify-center items-center text-center">
-              <p className="font-bold uppercase tracking-widest text-sm text-red-100 mb-4">Follower Growth</p>
-              <p className="text-6xl lg:text-9xl font-heading font-black tracking-tighter">+85%</p>
-              <p className="mt-4 font-bold">Average yearly follower growth across accounts</p>
+              <p className="font-bold uppercase tracking-widest text-sm text-red-100 mb-4">Client Engagement</p>
+              <p className="text-6xl lg:text-9xl font-heading font-black tracking-tighter tabular-nums">2x+</p>
+              <p className="mt-4 font-bold">More than doubling average client engagement across platforms</p>
             </div>
             <div className="brutalist-border p-8 md:p-16 bg-bg text-white w-full h-[50vh] flex flex-col justify-center items-center text-center">
               <p className="font-bold uppercase tracking-widest text-sm text-gray-400 mb-4">Ad Spend Managed</p>
-              <p className="text-6xl lg:text-9xl font-heading font-black tracking-tighter">₹15L+</p>
-              <p className="mt-4 font-bold">Ad spend managed and optimized</p>
+              <p className="text-6xl lg:text-9xl font-heading font-black tracking-tighter tabular-nums">₹5L+</p>
+              <p className="mt-4 font-bold">Paid ad spend managed and optimized to date</p>
             </div>
             <div className="brutalist-border p-8 md:p-16 bg-[#0e1d3b] text-white w-full h-[50vh] flex flex-col justify-center items-center text-center">
               <p className="font-bold uppercase tracking-widest text-sm text-gray-400 mb-4">Leads Generated</p>
-              <p className="text-6xl lg:text-9xl font-heading font-black tracking-tighter">670+</p>
-              <p className="mt-4 font-bold text-lg">Qualified leads for real estate and tech clients</p>
+              <p className="text-6xl lg:text-9xl font-heading font-black tracking-tighter tabular-nums">370+</p>
+              <p className="mt-4 font-bold text-lg max-w-xl">Qualified real estate &amp; tech leads — including 40%+ Instagram lead growth in 3 months for Harish Khanna</p>
             </div>
           </ScrollStack>
         </section>
@@ -361,32 +365,61 @@ export default function App() {
               VJ
             </div>
             
-            <div className="relative z-10 max-w-3xl">
+            <div className="relative z-10 max-w-4xl">
               <ScrollReveal as="h2" className="text-5xl font-heading font-black uppercase tracking-tighter mb-8">
-                HI, <br /> I'M VIVEK JHA.
+                HI, <br /> I'M VIVEK MUKESH JHA.
               </ScrollReveal>
               <div className="space-y-6 text-xl font-medium leading-relaxed">
                 <ScrollReveal as="p">
-                  I've spent 2+ years running marketing solo for real estate and tech brands: strategy, content, creative, and ads. No team to hide behind.
+                  I'm a BBA Digital Business student and Meta Certified Digital Marketing Associate running social media and paid acquisition solo for real estate and tech brands since September 2023. I've worked with 8 clients end to end—handling strategy, content, creative, paid ads, and reporting myself.
                 </ScrollReveal>
                 <ScrollReveal as="p">
-                  I started this because I kept seeing founders pay agencies for generic templates and no real thinking. I do it differently. I learn your business first, then build marketing that brings in actual leads.
+                  Alongside freelancing, I manage the full online presence, content calendar, and campaign analytics for Stallion Buildtech LLP (construction management SaaS) in Mumbai, and grew qualified Instagram leads by over 40% in three months for Mumbai realtor Harish Khanna using video tours, neighborhood spotlights, and targeted Meta ads.
                 </ScrollReveal>
                 <ScrollReveal as="p" className="text-accent font-bold">
                   If you want a partner who treats your brand like their own, let's talk.
                 </ScrollReveal>
               </div>
-              <div className="mt-12 flex flex-col sm:flex-row gap-8 font-bold">
-                <div className="flex items-center gap-3">
-                  <MapPin className="w-6 h-6 text-accent" /> Worli, Mumbai
+
+              {/* Experience & Education Snapshot from CV */}
+              <div className="mt-12 pt-8 border-t border-white/15 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
+                <div className="space-y-1.5">
+                  <p className="text-xs font-mono uppercase tracking-widest text-accent font-bold">Experience</p>
+                  <p className="font-heading font-black uppercase text-white">Stallion Buildtech LLP</p>
+                  <p className="text-white/75">Social Media Executive (Internship)</p>
+                  <p className="text-xs font-mono text-white/50 tabular-nums">Sep 2025 – Present · Nariman Point, Mumbai</p>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Mail className="w-6 h-6 text-accent" /> vivekjhaa27@gmail.com
+                <div className="space-y-1.5">
+                  <p className="text-xs font-mono uppercase tracking-widest text-accent font-bold">Freelance Practice</p>
+                  <p className="font-heading font-black uppercase text-white">Self-Employed Strategist</p>
+                  <p className="text-white/75">8 Clients · ₹10L+ Spend · 370+ Leads</p>
+                  <p className="text-xs font-mono text-white/50 tabular-nums">Sep 2023 – Present · Mumbai</p>
                 </div>
+                <div className="space-y-1.5">
+                  <p className="text-xs font-mono uppercase tracking-widest text-accent font-bold">Education</p>
+                  <p className="font-heading font-black uppercase text-white">K.P.B. Hinduja College</p>
+                  <p className="text-white/75">BBA in Digital Business</p>
+                  <p className="text-xs font-mono text-white/50 tabular-nums">Oct 2025 – May 2028 (Expected)</p>
+                </div>
+              </div>
+
+              <div className="mt-10 pt-8 border-t border-white/15 flex flex-wrap gap-x-8 gap-y-4 font-bold">
+                <div className="flex items-center gap-3">
+                  <MapPin className="w-5 h-5 text-accent shrink-0" /> Worli, Mumbai, India
+                </div>
+                <a href="tel:+919967766270" className="flex items-center gap-3 hover:text-accent transition-colors tabular-nums">
+                  <Phone className="w-5 h-5 text-accent shrink-0" /> +91 9967766270
+                </a>
+                <a href="mailto:vivekjhaa27@gmail.com" className="flex items-center gap-3 hover:text-accent transition-colors">
+                  <Mail className="w-5 h-5 text-accent shrink-0" /> vivekjhaa27@gmail.com
+                </a>
               </div>
             </div>
           </div>
         </section>
+
+        {/* CERTIFICATIONS */}
+        <Certifications />
 
         {/* CONTACT / LEAD CAPTURE */}
         <section id="contact" className="max-w-4xl mx-auto px-4 sm:px-8 py-24">

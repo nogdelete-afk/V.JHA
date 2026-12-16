@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Maximize2, X, ChevronLeft, ChevronRight, Sparkles, Layers } from 'lucide-react';
+import { Maximize2, X, ChevronLeft, ChevronRight, Sparkles, Layers, Play } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
 export interface GalleryItem {
@@ -10,6 +10,7 @@ export interface GalleryItem {
   category: string;
   tag: string;
   image: string;
+  video?: string;
   metrics?: string;
   role?: string;
   isCustomUpload?: boolean;
@@ -50,37 +51,39 @@ const defaultGalleryItems: GalleryItem[] = [
     isCustomUpload: true,
   },
   {
-    id: 'design-luxury-estate',
-    title: 'Skyline Residences - Mumbai',
-    subtitle: 'Ultra-prime architectural identity and digital campaign for luxury penthouse suites.',
+    id: 'reel-stallion-keys',
+    title: 'Stallion Keys - Brand Film Reel',
+    subtitle: 'Vertical real estate brand reel showcasing site execution and leadership vision.',
     category: 'Real Estate',
-    tag: 'Luxury High-Rise',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-    metrics: '₹40Cr+ Pipeline • 18 Private Showings',
-    role: 'Full-Funnel Real Estate Branding',
-    isCustomUpload: false,
+    tag: 'Video Reel',
+    image: '/assets/aistudio/reel_DgmG7SfB590_poster.jpg',
+    video: '/assets/aistudio/reel_DgmG7SfB590.mp4',
+    metrics: '9:16 Vertical Reel • Full Audio',
+    role: 'Video Production & Creative Direction',
+    isCustomUpload: true,
   },
   {
-    id: 'design-commercial-hub',
-    title: 'Stallion Buildtech - Metro Park',
-    subtitle: 'Targeted B2B commercial lease acquisition creatives and conversion funnels.',
+    id: 'post-build-with-stallion',
+    title: 'Stallion Buildtech - Build with Stallion',
+    subtitle: 'High-impact construction brand campaign visual crafted for Stallion Buildtech.',
     category: 'B2B & Commercial',
-    tag: 'Commercial Launch',
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
-    metrics: '340+ Qualified Leads • ₹120 CPL',
-    role: 'Paid Acquisition & Visual Strategy',
-    isCustomUpload: false,
+    tag: 'Brand Campaign',
+    image: '/assets/aistudio/post_Dgcnpm5RPtn.jpg',
+    metrics: 'Stallion Buildtech • Campaign Creative',
+    role: 'Art Direction & Visual Strategy',
+    isCustomUpload: true,
   },
   {
-    id: 'design-veda-epic',
-    title: 'Veda Epic Tales - Digital Universe',
-    subtitle: 'Mythological narrative key art, teaser motion visuals, and digital community rollout.',
-    category: 'Digital Media',
-    tag: 'IP Storytelling',
-    image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1200&q=80',
-    metrics: '550K+ Video Views • 45% Engagement',
-    role: 'Art Direction & Storytelling',
-    isCustomUpload: false,
+    id: 'reel-stallion-chat',
+    title: 'Stallion Chat - Product Launch Reel',
+    subtitle: 'Vertical product launch video crafted for Stallion Chat by Stallion Buildtech.',
+    category: 'Enterprise Tech',
+    tag: 'Video Reel',
+    image: '/assets/aistudio/reel_DfZTDn2hMu__poster.jpg',
+    video: '/assets/aistudio/reel_DfZTDn2hMu_.mp4',
+    metrics: '9:16 Vertical Reel • Full Audio',
+    role: 'Video Production & Motion Direction',
+    isCustomUpload: true,
   },
 ];
 
@@ -197,17 +200,29 @@ export default function AccordionGallery({
                     : 'md:flex-[0.6] lg:flex-[0.5] h-[54px] md:h-full bg-[#0a0a0a] border-white/20 hover:border-white/60'
                 }`}
               >
-                {/* Full-size Image Display - Completely unobstructed without any text, badges, or overlays */}
+                {/* Full-size Media Display - Unobstructed images and playable video without text overlays */}
                 <div className="relative w-full h-full flex items-center justify-center bg-[#050505] overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt=""
-                    className={`w-full h-full transition-all duration-500 ease-out ${
-                      isActive
-                        ? 'object-contain scale-100 opacity-100'
-                        : 'object-cover scale-105 opacity-40 hover:opacity-75'
-                    }`}
-                  />
+                  {item.video && isActive && !modalItem ? (
+                    <video
+                      src={item.video}
+                      poster={item.image}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      onClick={(e) => e.stopPropagation()}
+                      className="w-full h-full object-contain bg-black"
+                    />
+                  ) : (
+                    <img
+                      src={item.image}
+                      alt=""
+                      className={`w-full h-full transition-all duration-500 ease-out ${
+                        isActive
+                          ? 'object-contain scale-100 opacity-100'
+                          : 'object-cover scale-105 opacity-40 hover:opacity-75'
+                      }`}
+                    />
+                  )}
                 </div>
               </div>
             );
@@ -221,7 +236,7 @@ export default function AccordionGallery({
               <button
                 key={`thumb-${item.id}`}
                 onClick={() => setActiveIndex(idx)}
-                aria-label={`Show image ${idx + 1}`}
+                aria-label={item.video ? `Play video ${idx + 1}` : `Show image ${idx + 1}`}
                 className={`relative h-12 w-12 sm:h-14 sm:w-16 overflow-hidden brutalist-border transition-all cursor-pointer shrink-0 bg-[#111] ${
                   activeIndex === idx
                     ? 'border-accent shadow-[2px_2px_0px_#E11D48] scale-105 opacity-100'
@@ -233,6 +248,11 @@ export default function AccordionGallery({
                   alt=""
                   className="w-full h-full object-cover"
                 />
+                {item.video && (
+                  <span className="absolute inset-0 flex items-center justify-center bg-black/35">
+                    <Play className="w-4 h-4 text-white fill-white" />
+                  </span>
+                )}
               </button>
             ))}
           </div>
@@ -299,13 +319,25 @@ export default function AccordionGallery({
                 </button>
               </div>
 
-              {/* Modal Image Body - Full image view */}
+              {/* Modal Media Body - Full image or playable video view */}
               <div className="relative flex-1 overflow-auto p-2 sm:p-6 bg-black flex items-center justify-center min-h-[350px]">
-                <img
-                  src={modalItem.image}
-                  alt=""
-                  className="max-h-[82vh] w-auto max-w-full object-contain brutalist-border border-white/20 shadow-2xl"
-                />
+                {modalItem.video ? (
+                  <video
+                    key={modalItem.id}
+                    src={modalItem.video}
+                    poster={modalItem.image}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="max-h-[82vh] w-auto max-w-full object-contain brutalist-border border-white/20 shadow-2xl bg-black"
+                  />
+                ) : (
+                  <img
+                    src={modalItem.image}
+                    alt=""
+                    className="max-h-[82vh] w-auto max-w-full object-contain brutalist-border border-white/20 shadow-2xl"
+                  />
+                )}
               </div>
             </motion.div>
           </div>
